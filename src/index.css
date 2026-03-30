@@ -1,0 +1,503 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ==============================
+     Light Mode (Default)
+     Clean, warm, professional
+     ============================== */
+  :root {
+    --background: 225 25% 97%;
+    --foreground: 230 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 12%;
+
+    /* Primary: Refined Indigo */
+    --primary: 235 72% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 235 80% 65%;
+
+    /* Secondary */
+    --secondary: 225 20% 93%;
+    --secondary-foreground: 230 18% 30%;
+
+    /* Warm accent */
+    --warm: 28 90% 52%;
+    --warm-foreground: 0 0% 100%;
+
+    /* Success */
+    --success: 152 55% 40%;
+    --success-foreground: 0 0% 100%;
+
+    /* Info */
+    --info: 200 80% 45%;
+    --info-foreground: 0 0% 100%;
+
+    --muted: 225 18% 92%;
+    --muted-foreground: 225 10% 48%;
+
+    --accent: 225 18% 94%;
+    --accent-foreground: 230 18% 18%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 15% 88%;
+    --input: 225 15% 90%;
+    --ring: 235 72% 55%;
+    --radius: 0.75rem;
+
+    /* Gradients — light mode */
+    --gradient-hero: linear-gradient(135deg, hsl(235 72% 55% / 0.06), hsl(200 80% 45% / 0.04), hsl(28 90% 52% / 0.03));
+    --gradient-primary: linear-gradient(135deg, hsl(235 72% 55%), hsl(255 65% 55%));
+    --gradient-warm: linear-gradient(135deg, hsl(28 90% 52%), hsl(12 85% 50%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(225 20% 98%));
+    --gradient-surface: linear-gradient(180deg, hsl(225 25% 97%), hsl(225 22% 95%));
+    --gradient-glass: linear-gradient(135deg, hsl(0 0% 100% / 0.85), hsl(225 20% 98% / 0.7));
+    --gradient-cognition: linear-gradient(135deg, hsl(235 72% 55% / 0.06), hsl(255 65% 55% / 0.03));
+    --gradient-info-layer: linear-gradient(135deg, hsl(200 80% 45% / 0.06), hsl(180 65% 42% / 0.03));
+    --gradient-capability: linear-gradient(135deg, hsl(152 55% 40% / 0.06), hsl(140 50% 38% / 0.03));
+    --gradient-decision: linear-gradient(135deg, hsl(28 90% 52% / 0.06), hsl(12 85% 50% / 0.03));
+    --gradient-action: linear-gradient(135deg, hsl(270 55% 50% / 0.06), hsl(290 50% 48% / 0.03));
+
+    /* Shadows — light mode */
+    --shadow-sm: 0 1px 3px hsl(225 25% 12% / 0.06), 0 1px 2px hsl(225 25% 12% / 0.04);
+    --shadow-md: 0 4px 12px hsl(225 25% 12% / 0.08);
+    --shadow-lg: 0 8px 24px hsl(225 25% 12% / 0.1);
+    --shadow-glow: 0 0 20px hsl(235 72% 55% / 0.12);
+    --shadow-warm-glow: 0 0 20px hsl(28 90% 52% / 0.15);
+    --shadow-card-hover: 0 8px 28px hsl(225 25% 12% / 0.12), 0 0 12px hsl(235 72% 55% / 0.06);
+
+    /* Transitions */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* ==============================
+     Dark Mode
+     Deep indigo, calm & immersive
+     ============================== */
+  .dark {
+    --background: 230 25% 7%;
+    --foreground: 220 20% 95%;
+
+    --card: 230 22% 10%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 230 22% 10%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 235 80% 65%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 235 90% 75%;
+
+    --secondary: 230 18% 16%;
+    --secondary-foreground: 220 15% 85%;
+
+    --warm: 32 95% 55%;
+    --warm-foreground: 0 0% 100%;
+
+    --success: 152 60% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --info: 195 85% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --muted: 230 18% 14%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 230 20% 18%;
+    --accent-foreground: 220 15% 90%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 18% 18%;
+    --input: 230 18% 16%;
+    --ring: 235 80% 65%;
+
+    /* Gradients — dark mode */
+    --gradient-hero: linear-gradient(135deg, hsl(235 80% 65% / 0.15), hsl(195 85% 50% / 0.08), hsl(32 95% 55% / 0.05));
+    --gradient-primary: linear-gradient(135deg, hsl(235 80% 65%), hsl(255 70% 60%));
+    --gradient-warm: linear-gradient(135deg, hsl(32 95% 55%), hsl(15 90% 55%));
+    --gradient-card: linear-gradient(145deg, hsl(230 22% 12%), hsl(230 22% 9%));
+    --gradient-surface: linear-gradient(180deg, hsl(230 25% 9%), hsl(230 25% 6%));
+    --gradient-glass: linear-gradient(135deg, hsl(230 22% 14% / 0.6), hsl(230 22% 10% / 0.4));
+    --gradient-cognition: linear-gradient(135deg, hsl(235 80% 65% / 0.12), hsl(255 70% 60% / 0.06));
+    --gradient-info-layer: linear-gradient(135deg, hsl(195 85% 50% / 0.12), hsl(180 70% 45% / 0.06));
+    --gradient-capability: linear-gradient(135deg, hsl(152 60% 45% / 0.12), hsl(140 55% 40% / 0.06));
+    --gradient-decision: linear-gradient(135deg, hsl(32 95% 55% / 0.12), hsl(15 90% 55% / 0.06));
+    --gradient-action: linear-gradient(135deg, hsl(280 65% 55% / 0.12), hsl(300 55% 50% / 0.06));
+
+    /* Shadows — dark mode */
+    --shadow-sm: 0 2px 8px hsl(230 25% 4% / 0.3);
+    --shadow-md: 0 4px 16px hsl(230 25% 4% / 0.4);
+    --shadow-lg: 0 8px 32px hsl(230 25% 4% / 0.5);
+    --shadow-glow: 0 0 30px hsl(235 80% 65% / 0.15);
+    --shadow-warm-glow: 0 0 30px hsl(32 95% 55% / 0.2);
+    --shadow-card-hover: 0 12px 40px hsl(230 25% 4% / 0.6), 0 0 20px hsl(235 80% 65% / 0.1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: var(--gradient-surface);
+    background-attachment: fixed;
+  }
+
+  /* Smooth theme transition */
+  html {
+    transition: color 0.3s ease, background-color 0.3s ease;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+@layer components {
+  /* Glass morphism card */
+  .glass-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.6);
+    border-radius: var(--radius);
+  }
+
+  /* Glow button */
+  .btn-glow {
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-glow);
+    transition: var(--transition-smooth);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 0 40px hsl(235 80% 65% / 0.3);
+    transform: translateY(-1px);
+  }
+
+  /* Warm CTA button */
+  .btn-warm {
+    background: var(--gradient-warm);
+    color: hsl(var(--warm-foreground));
+    box-shadow: var(--shadow-warm-glow);
+    transition: var(--transition-smooth);
+  }
+  .btn-warm:hover {
+    box-shadow: 0 0 40px hsl(32 95% 55% / 0.35);
+    transform: translateY(-1px);
+  }
+
+  /* Feature card with hover lift */
+  .feature-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) + 4px);
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+  }
+  .feature-card:hover {
+    border-color: hsl(var(--primary) / 0.3);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+  }
+
+  /* Layer cards for result sections */
+  .layer-card {
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) + 4px);
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-sm);
+  }
+  .layer-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+  .layer-cognition { background: var(--gradient-cognition); border-left: 3px solid hsl(var(--primary)); }
+  .layer-info { background: var(--gradient-info-layer); border-left: 3px solid hsl(var(--info)); }
+  .layer-capability { background: var(--gradient-capability); border-left: 3px solid hsl(var(--success)); }
+  .layer-decision { background: var(--gradient-decision); border-left: 3px solid hsl(var(--warm)); }
+  .layer-action { background: var(--gradient-action); border-left: 3px solid hsl(280 65% 55%); }
+
+  /* Step indicator */
+  .step-indicator {
+    transition: var(--transition-smooth);
+  }
+  .step-active {
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-glow);
+  }
+  .step-completed {
+    background: hsl(var(--success));
+  }
+  .step-pending {
+    background: hsl(var(--muted));
+  }
+
+  /* Input styling */
+  .input-glass {
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius);
+    transition: var(--transition-smooth);
+    color: hsl(var(--foreground));
+  }
+  .input-glass:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
+    outline: none;
+  }
+  .input-glass::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Tag/chip styling */
+  .tag {
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    border-radius: 999px;
+    transition: var(--transition-fast);
+    color: hsl(var(--secondary-foreground));
+    cursor: pointer;
+  }
+  .tag:hover {
+    background: hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--primary) / 0.3);
+    color: hsl(var(--primary));
+  }
+  .tag-active {
+    background: hsl(var(--primary) / 0.12) !important;
+    border-color: hsl(var(--primary) / 0.4) !important;
+    color: hsl(var(--primary)) !important;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    background: hsl(var(--muted));
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--gradient-primary);
+    border-radius: 999px;
+    height: 100%;
+    animation: progress-fill 1s ease-out forwards;
+  }
+
+  /* Section divider */
+  .divider-gradient {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    background: linear-gradient(90deg, hsl(var(--muted)), hsl(var(--accent)), hsl(var(--muted)));
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+    border-radius: var(--radius);
+  }
+
+  /* Radar chart background */
+  .radar-bg {
+    background: radial-gradient(circle, hsl(var(--primary) / 0.05), transparent 70%);
+  }
+
+  /* ==============================
+     Chat / Conversational UI
+     ============================== */
+
+  /* AI message bubble */
+  .chat-bubble-ai {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.25rem 1.25rem 1.25rem 0.375rem;
+    box-shadow: var(--shadow-sm);
+    color: hsl(var(--foreground));
+    animation: chat-slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* User message bubble */
+  .chat-bubble-user {
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    border-radius: 1.25rem 1.25rem 0.375rem 1.25rem;
+    box-shadow: var(--shadow-glow);
+    animation: chat-slide-in-right 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* AI avatar */
+  .chat-avatar {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.75rem;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Typing dots indicator */
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: hsl(var(--muted-foreground));
+    animation: typing-bounce 1.4s ease-in-out infinite;
+  }
+  .typing-dot:nth-child(1) { animation-delay: 0s; }
+  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Chat quick-reply chips */
+  .chat-chip {
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    transition: var(--transition-fast);
+    animation: chip-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+  .chat-chip:hover {
+    background: hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--primary) / 0.4);
+    color: hsl(var(--primary));
+    transform: translateY(-1px);
+  }
+  .chat-chip-active {
+    background: hsl(var(--primary) / 0.12) !important;
+    border-color: hsl(var(--primary) / 0.5) !important;
+    color: hsl(var(--primary)) !important;
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.1);
+  }
+
+  /* Chat input bar */
+  .chat-input-bar {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid hsl(var(--border) / 0.6);
+  }
+  .chat-input {
+    background: hsl(var(--secondary));
+    border: 1.5px solid hsl(var(--border));
+    border-radius: 1.5rem;
+    transition: var(--transition-smooth);
+    color: hsl(var(--foreground));
+    resize: none;
+  }
+  .chat-input:focus {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.12);
+    outline: none;
+  }
+  .chat-input::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Chat send button */
+  .chat-send-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: var(--shadow-glow);
+    border: none;
+    flex-shrink: 0;
+  }
+  .chat-send-btn:hover:not(:disabled) {
+    transform: scale(1.08);
+    box-shadow: 0 0 24px hsl(var(--primary) / 0.3);
+  }
+  .chat-send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  /* Summary card before analysis */
+  .summary-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--primary) / 0.2);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-md);
+    animation: chat-slide-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Theme toggle button */
+  .theme-toggle {
+    position: relative;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    cursor: pointer;
+    transition: var(--transition-smooth);
+  }
+  .theme-toggle:hover {
+    background: hsl(var(--accent));
+    border-color: hsl(var(--primary) / 0.3);
+  }
+}
+
+/* ==============================
+   Chat Animation Keyframes
+   (Must be outside @layer for direct CSS animation references)
+   ============================== */
+
+@keyframes chat-slide-in {
+  from { opacity: 0; transform: translateX(-12px) translateY(8px); }
+  to   { opacity: 1; transform: translateX(0) translateY(0); }
+}
+
+@keyframes chat-slide-in-right {
+  from { opacity: 0; transform: translateX(12px) translateY(8px); }
+  to   { opacity: 1; transform: translateX(0) translateY(0); }
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes chip-pop {
+  from { opacity: 0; transform: scale(0.8) translateY(4px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
