@@ -4,13 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        const storageKey = 'career-advisor-theme'
+        const storedTheme = localStorage.getItem(storageKey)
+        const theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        const root = document.documentElement
+
+        root.classList.toggle('dark', theme === 'dark')
+        root.style.colorScheme = theme
+        document.body?.style?.setProperty('background-color', theme === 'dark' ? '#0d1017' : '#f5f6fb')
+      })()
+    </script>
     <title>AI职业认知与决策助手 - 你的智能职业顾问</title>
     <meta name="description" content="AI驱动的职业认知顾问，帮你快速了解新行业、分析能力差距、制定转型路径，降低职业决策成本与焦虑。" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body style="background-color:#0d1017;">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
